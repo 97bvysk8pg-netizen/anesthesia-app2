@@ -1,0 +1,338 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مساعد التخدير</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1d6b73">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مساعد التخدير">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="أداة عربية بسيطة لفني التخدير: تشيك ليست قبل التخدير، حاسبة جرعات وأنبوب، متابعة العلامات والأدوية، وتقرير المريض. Anesthesia helper for technicians.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f4;--card:#fff;--field:#f7f9f9;--ink:#17262b;--mute:#66787c;--line:#dfe7e6;--acc:#1d6b73;--acc2:#e3f0f1;--on:#fff;--warn:#b3261e;--ok:#1d7a4f;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1a1d;--card:#162529;--field:#0e1a1d;--ink:#e4eeec;--mute:#94a8ab;--line:#26393d;--acc:#5ab5bc;--acc2:#1c3a3e;--on:#07201f;--warn:#ff9b92;--ok:#7bd7a6}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1a1d;--card:#162529;--field:#0e1a1d;--ink:#e4eeec;--mute:#94a8ab;--line:#26393d;--acc:#5ab5bc;--acc2:#1c3a3e;--on:#07201f;--warn:#ff9b92;--ok:#7bd7a6}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 36px}
+h1{font-size:22px;font-weight:600;margin:0}
+h2{font-size:16px;font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--acc);flex:none}
+h3{font-size:14px;color:var(--acc);margin:16px 0 4px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.muted{color:var(--mute);font-size:14px;margin:0 0 12px}
+.say{min-height:1.5em;margin:10px 0 0;font-size:14px;color:var(--ok)}
+.err{color:var(--warn)}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:inherit;font-size:16px;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 16px}
+.primary{display:block;width:100%;background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600;margin-top:4px}
+.ghost{background:transparent}
+.danger{color:var(--warn)}
+.mini{padding:4px 10px;font-size:13px;border-radius:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid .full{grid-column:1/-1}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.hi{font-size:14px;color:var(--mute)}
+.pick{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.pick select{margin:0;flex:1}
+.tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border-radius:999px;padding:8px 15px;font-size:14px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--acc2);overflow:hidden;margin-bottom:6px}
+.bar span{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.chk{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15px}
+.chk input{width:20px;height:20px;margin:4px 0 0;padding:0;flex:none;accent-color:var(--acc)}
+.vit em{font-style:normal;color:var(--mute);font-size:12px}
+.scroll{overflow-x:auto;margin:6px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{color:var(--mute);font-weight:500}
+td{font-weight:500}
+td bdi{font-weight:600}
+.bad{color:var(--warn);font-weight:700}
+.login{max-width:380px;margin:9vh auto 0}
+.login label{text-align:start}
+.login h1{margin:10px 0 6px;text-align:center}
+.login .muted{text-align:center}
+.foot{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+</style></head><body>
+
+<main id="login" class="login"><div class="card">
+<svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true" style="display:block;margin:0 auto"><circle cx="24" cy="24" r="24" style="fill:var(--acc2)"/><path d="M8 25h7l3-7 5 13 4-9 2 3h11" style="fill:none;stroke:var(--acc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1>مساعد التخدير</h1>
+<p class="muted">ادخل باسمك ورمز PIN من 4 أرقام. أول مرة يتسجل حسابك تلقائياً.</p>
+<label>اسمك<input id="un" autocomplete="off"></label>
+<label>رمز PIN<input id="up" type="password" inputmode="numeric" maxlength="4"></label>
+<button class="primary" id="in">دخول</button>
+<p class="say err" id="lm"></p>
+</div></main>
+
+<main id="app" hidden>
+<header class="top"><div><div class="hi" id="greet"></div><h1>مساعد التخدير</h1></div><button class="ghost" id="logout">خروج</button></header>
+<div class="pick"><select id="ps" aria-label="اختر المريض"></select><button id="new">+ مريض جديد</button></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-t="pat" aria-selected="true">المريض</button>
+<button role="tab" data-t="op" aria-selected="false">التخدير</button>
+<button role="tab" data-t="chk" aria-selected="false">التشيك</button>
+<button role="tab" data-t="calc" aria-selected="false">الحاسبة</button>
+<button role="tab" data-t="mon" aria-selected="false">المتابعة</button>
+<button role="tab" data-t="rep" aria-selected="false">التقرير</button>
+</nav>
+
+<section class="panel" id="p-pat">
+<div class="card"><h2>بيانات المريض</h2><div class="grid">
+<label class="full">اسم المريض<input id="pname"></label>
+<label>رقم الملف<input id="pfile"></label>
+<label>العمر (سنة)<input id="age" type="number" inputmode="decimal"></label>
+<label>الوزن (kg)<input id="wt" type="number" inputmode="decimal"></label>
+<label>الطول (cm)<input id="ht" type="number" inputmode="decimal"></label>
+<label>الجنس<select id="sx"><option value="50">ذكر</option><option value="45.5">أنثى</option></select></label>
+</div></div>
+<div class="card"><h2>الحالة الصحية</h2><div class="grid">
+<label class="full">الحساسية<input id="alg" placeholder="مثلاً: لا توجد"></label>
+<label class="full">أمراض مزمنة<input id="cd" list="cdl" placeholder="ضغط، سكر، ربو..."></label>
+<label class="full">أدوية يأخذها بانتظام<input id="hm" placeholder="اسم الدواء والجرعة"></label>
+<label class="full">تخدير أو عمليات سابقة ومشاكلها<input id="ps_h"></label>
+<label class="full">ملاحظات (تدخين، حمل، ASA)<input id="nt"></label>
+</div></div>
+<datalist id="cdl"><option value="لا توجد"><option value="ضغط"><option value="سكر"><option value="ربو"><option value="قلب"><option value="كلى"><option value="صرع"><option value="غدة درقية"></datalist>
+<div class="card"><button class="ghost danger" id="del">حذف هذا المريض</button></div>
+</section>
+
+<section class="panel" id="p-op" hidden>
+<div class="card"><h2>العملية</h2><label>اسم العملية<input id="op"></label></div>
+<div class="card"><h2>نوع التخدير</h2><label>اختر النوع<select id="atype"><option value="">اختر</option><option>كلي (General)</option><option>نصفي (Spinal)</option><option>فوق الجافية (Epidural)</option><option>نصفي + Epidural (CSE)</option><option>موضعي (Local)</option><option>تخدير أعصاب (Nerve block)</option><option>تهدئة (Sedation)</option></select></label></div>
+<div class="card" id="airCard"><h2>مجرى الهواء</h2><div class="grid">
+<label class="full">النوع<select id="air"></select></label>
+<label id="sizeBox">الحجم<select id="size"></select></label>
+<label id="depBox">العمق (cm)<input id="dep" type="number" inputmode="decimal"></label>
+</div></div>
+</section>
+
+<section class="panel" id="p-chk" hidden>
+<div class="card"><div class="head"><h2>قبل التخدير</h2><span class="muted" id="cnt"></span></div>
+<div class="bar"><span id="prog"></span></div>
+<div id="list"></div>
+<button class="ghost" id="ckreset" style="margin-top:12px">مسح القائمة لمريض جديد</button></div>
+</section>
+
+<section class="panel" id="p-calc" hidden>
+<div class="card"><h2>نسبة الدم (Hct)</h2><div class="grid">
+<label>Hct الحالي (%)<input id="h1" type="number" inputmode="decimal"></label>
+<label>أقل Hct مسموح (%)<input id="h2" type="number" inputmode="decimal"></label>
+</div><p class="muted">العمر والوزن والطول تتحسب من تبويب المريض.</p></div>
+<div class="card"><div id="calcOut"></div></div>
+</section>
+
+<section class="panel" id="p-mon" hidden>
+<div class="card"><h2>العلامات الحيوية</h2><div class="grid vit" id="vf"></div>
+<button class="primary" id="add">سجّل القراءة</button><p class="say" id="msg"></p></div>
+<div class="card"><h2>سجل القراءات</h2><p class="muted" id="logEmpty">ما فيه قراءات بعد.</p>
+<div class="scroll"><table id="log"></table></div>
+<button class="ghost" id="clr">مسح السجل</button></div>
+<div class="card"><h2>الأدوية والمضادات</h2><div class="grid">
+<label class="full">الدواء أو المضاد<input id="dn" list="dl"></label>
+<label>الكمية<input id="dq" type="number" inputmode="decimal"></label>
+<label>الوحدة<select id="du"><option>mg</option><option>mcg</option><option>g</option><option>ml</option><option>IU</option></select></label>
+<label class="full">الطريقة<select id="dr"><option>IV</option><option>IM</option><option>Infusion</option><option>Inhalation</option><option>SC</option><option>Oral</option><option>Spinal</option><option>Epidural</option></select></label>
+</div>
+<button class="primary" id="da">سجّل الدواء</button><p class="say" id="dm"></p>
+<p class="muted" id="dEmpty" style="margin-top:12px">ما فيه أدوية مسجلة بعد.</p>
+<div class="scroll"><table id="dt"></table></div></div>
+<datalist id="dl"></datalist>
+</section>
+
+<section class="panel" id="p-rep" hidden>
+<div class="card"><h2>تقرير المريض</h2>
+<p class="muted">فيه اسم الفني واسم المريض وكل التفاصيل. انسخه وأرسله لزميلك أو الدكتور.</p>
+<textarea id="txt" rows="18" readonly></textarea>
+<button class="primary" id="cp">انسخ التقرير</button><p class="say" id="sm"></p></div>
+</section>
+
+<p class="foot">أداة مساعدة للتعلم والتذكير فقط. راجع كل جرعة مع طبيب التخدير وبروتوكول المستشفى. البيانات محفوظة على هذا الجهاز فقط.</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const say=(id,t)=>{$(id).textContent=t};
+const now=()=>new Date().toTimeString().slice(0,5);
+const r=n=>+n.toFixed(n<1?2:n<10?1:0);
+const range=(a,b)=>Array.from({length:(b-a)*2+1},(_,i)=>String(a+i/2));
+const ITEMS=['تأكيد هوية المريض والعملية والموافقة','السؤال عن الحساسية','آخر أكل وشرب (NPO)','تقييم مجرى الهواء (Mallampati، الأسنان، الرقبة)','فحص جهاز التخدير والأكسجين','الشفاط (Suction) شغال','المنظار والأنابيب و LMA و Ambu bag جاهزين','IV line سالكة','المونيتور: ECG, SpO2, NIBP, EtCO2','الأدوية وأدوية الطوارئ مسحوبة ومعنونة','خطة لمجرى الهواء الصعب ومن تنادي','توقع النزيف وتوفر الدم'];
+const VITALS=[['HR','النبض','/د'],['SBP','الانقباضي','mmHg'],['DBP','الانبساطي','mmHg'],['SpO2','الأكسجين','%'],['EtCO2','EtCO2','mmHg'],['Temp','الحرارة','°C']];
+const VK=VITALS.map(v=>v[0]);
+const DRUGS='Propofol,Thiopental,Ketamine,Etomidate,Midazolam,Fentanyl,Morphine,Remifentanil,Rocuronium,Atracurium,Cisatracurium,Succinylcholine,Neostigmine,Sugammadex,Atropine,Glycopyrrolate,Ephedrine,Phenylephrine,Adrenaline,Lidocaine,Bupivacaine,Ondansetron,Dexamethasone,Paracetamol,Cefazolin,Cefuroxime,Ceftriaxone,Metronidazole,Gentamicin,Clindamycin,Vancomycin,Amoxicillin/Clavulanate'.split(',');
+const AIR={'ETT بكف (Cuffed)':range(3,9),'ETT بدون كف (Uncuffed)':range(2,7),'ETT مسلح (Armoured)':range(3,9),'RAE فموي':range(3,8),'RAE أنفي':range(3,8),'Double lumen (Fr)':['26','28','32','35','37','39','41'],'LMA':['1','1.5','2','2.5','3','4','5','6'],'i-gel':['1','1.5','2','2.5','3','4','5'],'Tracheostomy':range(3,10),'Face mask':['0','1','2','3','4','5'],'Oral airway (Guedel)':['000','00','0','1','2','3','4','5'],'Nasal airway':range(3,9),'بدون (أكسجين فقط)':[]};
+const TUBE=/ETT|RAE|Double|Tracheo/;
+const F=['pname','pfile','age','wt','ht','sx','alg','cd','hm','ps_h','nt','op','atype','air','size','dep','h1','h2'];
+let P=[],key='',tech='',cur=null,ck=[],log=[];
+const keep=()=>save(key,P);
+
+function twice(btn,fn){const label=btn.textContent;let t=0;btn.onclick=()=>{if(t){clearTimeout(t);t=0;btn.textContent=label;fn();return}btn.textContent='اضغط مرة ثانية للتأكيد';t=setTimeout(()=>{t=0;btn.textContent=label},3000)}}
+function opt(id,list,v){$(id).innerHTML=['',...list].map(x=>`<option value="${esc(x)}">${x||'اختر'}</option>`).join('');$(id).value=v||''}
+function header(){$('greet').textContent='مرحباً '+tech;$('ps').innerHTML=P.map(p=>`<option value="${p.id}" ${p===cur?'selected':''}>${esc(p.pname||'مريض بدون اسم')}${p.pfile?'، ملف '+esc(p.pfile):''}</option>`).join('')}
+function airway(){
+  const list=AIR[cur.air]||[];
+  opt('air',Object.keys(AIR),cur.air);opt('size',list,cur.size);
+  $('airCard').hidden=!(!cur.atype||/كلي|تهدئة/.test(cur.atype))&&!cur.air;
+  $('sizeBox').hidden=!list.length;$('depBox').hidden=!TUBE.test(cur.air||'');
+}
+function count(){const n=ck.filter(Boolean).length;$('prog').style.width=Math.round(n/ITEMS.length*100)+'%';say('cnt',`${n} من ${ITEMS.length}`)}
+function checks(){$('list').innerHTML=ITEMS.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${ck[i]?'checked':''}><span>${t}</span></label>`).join('');count()}
+
+function calc(){
+  const o=$('calcOut');
+  const a=parseFloat($('age').value),w=parseFloat($('wt').value),h=parseFloat($('ht').value);
+  const H=parseFloat($('h1').value),L=parseFloat($('h2').value),female=$('sx').value==='45.5';
+  if(!(a>=1&&a<=100&&w>=8&&w<=150)){o.innerHTML='<p class="muted">أدخل العمر والوزن من تبويب المريض، وتطلع الحسابات هنا.</p>';return}
+  const kid=a<13;
+  const dose=(n,lo,hi,u,max)=>{let x=lo*w,y=hi*w;if(max){x=Math.min(x,max);y=Math.min(y,max)}return[n,(r(x)===r(y)?r(x):r(x)+' – '+r(y))+' '+u]};
+  const mIV=4*Math.min(w,10)+2*Math.max(0,Math.min(w,20)-10)+Math.max(0,w-20);
+  const G=[
+    {t:'الأدوية (جرعات IV تقريبية)',rows:[dose('Propofol',kid?2.5:1.5,kid?3.5:2.5,'mg'),dose('Ketamine',1,2,'mg'),dose('Fentanyl',1,2,'mcg'),dose('Rocuronium',.6,.6,'mg'),dose('Rocuronium (RSI)',1.2,1.2,'mg'),dose('Succinylcholine',kid?2:1,kid?2:1.5,'mg',150),dose('Neostigmine',.04,.07,'mg',5),dose('Sugammadex',2,4,'mg'),dose('Atropine',.02,.02,'mg',.5),dose('Adrenaline (توقف قلب)',10,10,'mcg',1000)]},
+    {t:'السوائل',rows:[['صيانة (4-2-1)',r(mIV)+' ml/ساعة']]}
+  ];
+  if(kid){
+    const t=[['ETT بكف',r(a/4+3.5)+' mm'],['ETT بدون كف',r(a/4+4)+' mm']];
+    if(a>=2)t.push(['عمق الأنبوب (فموي)',r(a/2+12)+' cm']);
+    G.push({t:'الأنبوب (تقدير للأطفال)',rows:t});
+  }else if(a>=18&&h>=150){
+    const ibw=(female?45.5:50)+.91*(h-152.4);
+    G.push({t:'التنفس',rows:[['الوزن المثالي (IBW)',r(ibw)+' kg'],['Tidal volume (6-8 ml/kg)',r(6*ibw)+' – '+r(8*ibw)+' ml']]});
+  }
+  if(H>L&&L>0)G.push({t:'الدم',rows:[['أقصى فقد مسموح (تقريبي)',r(w*(kid?70:female?65:70)*(H-L)/H)+' ml']]});
+  o.innerHTML=G.map(g=>`<h3>${g.t}</h3><table>${g.rows.map(x=>`<tr><th>${x[0]}</th><td><bdi dir="ltr">${x[1]}</bdi></td></tr>`).join('')}</table>`).join('')+'<p class="muted" style="margin-top:14px">الأرقام تقريبية. قلّلها لكبار السن وغير المستقرين، ولا تعتمد عليها بدون الطبيب وبروتوكول المستشفى.</p>';
+}
+
+function bad(k,v){
+  v=+v;if(!v)return false;
+  if(k==='SpO2')return v<94;
+  if(k==='EtCO2')return v<35||v>45;
+  if(k==='Temp')return v<36||v>38;
+  if(parseFloat($('age').value)<13)return false;
+  if(k==='HR')return v<50||v>100;
+  if(k==='SBP')return v<90||v>160;
+  return v<50||v>100;
+}
+function show(){
+  $('logEmpty').hidden=log.length>0;$('log').hidden=!log.length;
+  $('log').innerHTML='<tr><th>الوقت</th>'+VITALS.map(v=>`<th>${v[0]}</th>`).join('')+'</tr>'+log.map(e=>'<tr><td>'+esc(e.t)+'</td>'+VK.map(k=>{const b=bad(k,e[k]);return `<td class="${b?'bad':''}">${e[k]?esc(e[k]):'–'}${b?' ⚠':''}</td>`}).join('')+'</tr>').join('');
+}
+function drugs(){
+  const L=cur.meds;
+  $('dEmpty').hidden=L.length>0;$('dt').hidden=!L.length;
+  $('dt').innerHTML='<tr><th>الوقت</th><th>الدواء</th><th>الكمية</th><th>الطريقة</th><th></th></tr>'+L.map((m,i)=>`<tr><td>${esc(m.t)}</td><td>${esc(m.n)}</td><td><bdi dir="ltr">${esc(m.q)} ${esc(m.u)}</bdi></td><td>${esc(m.r)}</td><td><button class="mini danger" data-i="${i}">حذف</button></td></tr>`).join('');
+}
+function report(){
+  if(!cur)return;
+  const L=[
+    `تقرير تخدير · ${new Date().toLocaleDateString('en-GB')}`,
+    `الفني: ${tech}`,'',
+    `المريض: ${cur.pname||'-'}`,
+    `رقم الملف: ${cur.pfile||'-'}`,
+    `العمر: ${cur.age||'-'}، الوزن: ${cur.wt||'-'} kg، الطول: ${cur.ht||'-'} cm، الجنس: ${cur.sx==='45.5'?'أنثى':'ذكر'}`,
+    `الحساسية: ${cur.alg||'-'}`,
+    `أمراض مزمنة: ${cur.cd||'-'}`,
+    `أدوية يأخذها: ${cur.hm||'-'}`,
+    `تخدير أو عمليات سابقة: ${cur.ps_h||'-'}`,
+    `ملاحظات: ${cur.nt||'-'}`,'',
+    `العملية: ${cur.op||'-'}`,
+    `نوع التخدير: ${cur.atype||'-'}`,
+    `مجرى الهواء: ${cur.air||'-'}، الحجم: ${cur.size||'-'}، العمق: ${cur.dep?cur.dep+' cm':'-'}`,
+    `التشيك ليست: ${ck.filter(Boolean).length} من ${ITEMS.length}`,'',
+    'الأدوية:',...(cur.meds.length?cur.meds.map(m=>`- ${m.t} ${m.n} ${m.q} ${m.u} ${m.r}`):['- لا توجد']),'',
+    'العلامات الحيوية:',...(log.length?log.map(e=>`- ${e.t} ${VK.filter(k=>e[k]).map(k=>k+' '+e[k]).join('، ')}`):['- لا توجد'])
+  ];
+  $('txt').value=L.join('\n');
+}
+function goTab(t){
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='p-'+t);
+  if(t==='calc')calc();
+  if(t==='rep')report();
+  scrollTo(0,0);
+}
+function open_(p){
+  cur=p;ck=p.ck;log=p.log;
+  F.forEach(f=>$(f).value=p[f]??(f==='sx'?'50':''));
+  VK.forEach(k=>$('v'+k).value='');
+  $('dn').value='';$('dq').value='';
+  ['msg','dm','sm'].forEach(i=>say(i,''));
+  header();checks();airway();calc();show();drugs();report();
+}
+function newPatient(){const p={id:String(Date.now()),ck:[],log:[],meds:[]};P.unshift(p);keep();open_(p);goTab('pat')}
+
+$('vf').innerHTML=VITALS.map(([k,n,u])=>`<label><span>${n} <em>${u}</em></span><input id="v${k}" type="number" inputmode="decimal"></label>`).join('');
+$('dl').innerHTML=DRUGS.map(n=>`<option value="${n}">`).join('');
+
+$('in').onclick=()=>{
+  const n=$('un').value.trim(),pin=$('up').value;
+  if(!n||!/^\d{4}$/.test(pin)){say('lm','اكتب اسمك ورمز من 4 أرقام.');return}
+  const U=load('users',{}),id='u:'+n;
+  if(U[id]&&U[id]!==pin){say('lm','الرمز غير صحيح.');return}
+  const first=!Object.keys(U).length;
+  U[id]=pin;save('users',U);
+  tech=n;key='pts:'+n;
+  P=load(key,first?load('pts',[]):[]);
+  if(first){keep();try{localStorage.removeItem('pts')}catch(e){}}
+  say('lm','');$('up').value='';
+  $('login').hidden=true;$('app').hidden=false;
+  P[0]?open_(P[0]):newPatient();
+};
+$('up').addEventListener('keydown',e=>{if(e.key==='Enter')$('in').click()});
+$('logout').onclick=()=>{P=[];cur=null;ck=[];log=[];$('app').hidden=true;$('login').hidden=false};
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>goTab(b.dataset.t));
+$('ps').onchange=()=>{const p=P.find(x=>x.id===$('ps').value);if(p)open_(p)};
+$('new').onclick=newPatient;
+twice($('del'),()=>{P=P.filter(p=>p!==cur);keep();P[0]?open_(P[0]):newPatient()});
+
+F.forEach(f=>$(f).addEventListener('input',()=>{
+  cur[f]=$(f).value;
+  if(f==='air'){cur.size='';cur.dep='';$('dep').value=''}
+  keep();
+  if(f==='pname'||f==='pfile')header();
+  if(f==='atype'||f==='air')airway();
+  calc();show();report();
+}));
+
+$('list').onchange=e=>{const i=e.target.dataset.i;if(i==null)return;ck[i]=e.target.checked;keep();count()};
+twice($('ckreset'),()=>{ck.length=0;keep();checks()});
+
+$('add').onclick=()=>{
+  const e={t:now()};
+  VK.forEach(k=>{const v=$('v'+k).value.trim();if(v)e[k]=v.replace(/[<>]/g,'')});
+  if(!VK.some(k=>e[k])){say('msg','أدخل قراءة واحدة على الأقل.');return}
+  log.unshift(e);keep();VK.forEach(k=>$('v'+k).value='');
+  say('msg','تم تسجيل القراءة.');show();report();
+};
+twice($('clr'),()=>{log.length=0;keep();show();report()});
+
+$('da').onclick=()=>{
+  const n=$('dn').value.trim(),q=$('dq').value;
+  if(!n||!(+q>0)){say('dm','أدخل اسم الدواء والكمية.');return}
+  cur.meds.push({t:now(),n,q,u:$('du').value,r:$('dr').value});
+  keep();$('dn').value='';$('dq').value='';
+  say('dm','تم تسجيل '+n);drugs();report();
+};
+$('dt').onclick=e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  if(!b.dataset.s){b.dataset.s=1;b.textContent='تأكيد؟';setTimeout(()=>{delete b.dataset.s;b.textContent='حذف'},3000);return}
+  cur.meds.splice(+b.dataset.i,1);keep();drugs();report();
+};
+
+$('cp').onclick=async()=>{
+  report();
+  try{await navigator.clipboard.writeText($('txt').value);say('sm','تم نسخ التقرير. الصقه في رسالة لزميلك.')}
+  catch(e){$('txt').select();say('sm','حدد النص وانسخه يدوياً.')}
+};
+</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script></body></html>
